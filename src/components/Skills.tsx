@@ -1,53 +1,59 @@
 import { motion } from 'motion/react';
+import { Layers, Palette, Code2 } from 'lucide-react';
 import ThreeDCard from './ThreeDCard';
 
 export default function Skills() {
-  const skillCategories = [
+  const skillGroups = [
     {
-      title: 'Core Skill',
-      skills: ['UI/UX Design', 'web Design', 'Mobile App Design', 'User Flow', 'Prototyping', 'Usability Testing'],
+      title: 'Core UI/UX & Design',
+      icon: <Layers size={18} className="text-cyan-400" />,
+      skills: [
+        'UI/UX Design',
+        'Web Design',
+        'Mobile App Design',
+        'User Flow',
+        'Prototyping',
+        'Usability Testing',
+      ],
     },
     {
-      title: 'Design Tools',
-      skills: ['Figma', 'Framer', 'Photoshop', 'Adobe XD', 'Adobe InDesign', 'Adobe illustrator', 'Canva'],
+      title: 'Design Tools & Software',
+      icon: <Palette size={18} className="text-cyan-400" />,
+      skills: [
+        'Figma',
+        'Framer',
+        'Photoshop',
+        'Adobe XD',
+        'Adobe InDesign',
+        'Adobe Illustrator',
+        'Canva',
+      ],
     },
     {
-      title: 'AI Tools',
-      skills: ['Web Design', 'Video Generation', 'Image Generation', 'AI Coding', 'Web Building', 'Website Redesign'],
-    },
-    {
-      title: 'Coming Soon',
-      skills: ['HTML', 'CSS', 'Java', 'AI App Building', 'AI Automation', 'AI Agent Building', 'Development'],
+      title: 'Web & Development',
+      icon: <Code2 size={18} className="text-cyan-400" />,
+      skills: [
+        'HTML',
+        'CSS',
+        'Java',
+        'AI Coding',
+        'Web Building',
+        'Website Redesign',
+      ],
     },
   ];
-
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-  };
 
   return (
     <section
       id="skills"
       className="py-24 relative bg-[#030303] overflow-hidden border-t border-neutral-900/40"
     >
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        
-        {/* Section Header */}
+      <div className="max-w-5xl mx-auto px-6 relative z-10">
         <div className="mb-16">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6 }}
             className="mb-3"
             id="skills-subheading"
@@ -56,57 +62,71 @@ export default function Skills() {
               Skills
             </span>
           </motion.div>
+
           <motion.h2
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold text-white tracking-tight"
             id="skills-title"
           >
-            My Expertise
+            Tools & Capabilities
           </motion.h2>
         </div>
 
-        {/* Skills Cards Grid */}
+        {/* Single Unified Skills Box */}
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-          id="skills-cards-grid"
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.7 }}
+          id="skills-single-card-wrapper"
         >
-          {skillCategories.map((category, catIndex) => (
-            <motion.div
-              key={catIndex}
-              variants={itemVariants}
-              className="h-full"
-              id={`skill-category-motion-${catIndex}`}
-            >
-              <ThreeDCard className="bg-neutral-950/75 border border-neutral-800/80 rounded-2xl p-6 shadow-[0_10px_30px_rgba(0,0,0,0.3)] h-full flex flex-col group hover:border-neutral-700 transition-colors duration-300">
-                {/* Title */}
-                <h3 className="text-lg sm:text-xl font-display font-bold text-white mb-6 border-b border-neutral-900 pb-3 group-hover:text-cyan-400 transition-colors duration-300">
-                  {category.title}
+          <ThreeDCard className="bg-neutral-950/75 border border-neutral-800/80 rounded-2xl p-8 sm:p-12 shadow-[0_15px_35px_rgba(0,0,0,0.35)] group hover:border-neutral-700 transition-all duration-300 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/5 blur-[80px] pointer-events-none group-hover:bg-cyan-500/10 transition-colors duration-500" />
+
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-8 mb-8 border-b border-neutral-900">
+              <div>
+                <h3 className="text-xl sm:text-2xl font-display font-bold text-white tracking-tight">
+                  Design & Technical Stack
                 </h3>
+                <p className="text-neutral-400 font-sans text-sm mt-1">
+                  Proficiencies across interface design, prototyping tools, and foundational development
+                </p>
+              </div>
+              <span className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-800/40 text-[11px] font-mono uppercase tracking-widest text-cyan-400 w-fit">
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                <span>19 Competencies</span>
+              </span>
+            </div>
 
-                {/* Pill Grid */}
-                <div className="flex flex-wrap gap-2.5" id={`skill-pills-wrap-${catIndex}`}>
-                  {category.skills.map((skill, skillIndex) => (
-                    <span
-                      key={skillIndex}
-                      id={`skill-pill-${catIndex}-${skillIndex}`}
-                      className="px-3.5 py-1.5 rounded-lg text-xs font-medium tracking-wide bg-[#080808] border border-neutral-900 text-neutral-400 hover:text-cyan-400 hover:border-cyan-500/50 hover:bg-neutral-950 hover:shadow-[0_0_15px_rgba(34,211,238,0.08)] transition-all duration-300 select-none cursor-default"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+            <div className="space-y-8" id="skills-groups-container">
+              {skillGroups.map((group, gIdx) => (
+                <div key={gIdx} className="space-y-4" id={`skill-group-${gIdx}`}>
+                  <div className="flex items-center space-x-2.5">
+                    {group.icon}
+                    <h4 className="text-sm font-display font-semibold uppercase tracking-wider text-neutral-300">
+                      {group.title}
+                    </h4>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2.5" id={`skill-pills-wrap-${gIdx}`}>
+                    {group.skills.map((skill, sIdx) => (
+                      <span
+                        key={sIdx}
+                        id={`skill-pill-${gIdx}-${sIdx}`}
+                        className="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium tracking-wide bg-[#080808] border border-neutral-800 text-neutral-300 hover:text-cyan-400 hover:border-cyan-500/50 hover:bg-neutral-900 hover:shadow-[0_0_20px_rgba(34,211,238,0.12)] transition-all duration-300 select-none cursor-default"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </ThreeDCard>
-            </motion.div>
-          ))}
+              ))}
+            </div>
+          </ThreeDCard>
         </motion.div>
-
       </div>
     </section>
   );
