@@ -79,7 +79,7 @@ export default function Projects() {
       image: findostImg,
       link: '',
       defaultFigmaUrl:
-        'https://embed.figma.com/proto/4uWDF8XWUZXTSWF4IisaiQ/Findost?node-id=302-3206&p=f&viewport=511%2C25%2C0.06&t=hBwbMNfo6PCrhTfr-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=302%3A4087&page-id=302%3A887&embed-host=share',
+        'https://embed.figma.com/proto/4uWDF8XWUZXTSWF4IisaiQ/Findost?page-id=125%3A53&p=f&viewport=709%2C-2204%2C0.06&t=jF4fBFzN13LRO3lw-1&scaling=scale-down&content-scaling=fixed&embed-host=share',
     },
   ];
 
