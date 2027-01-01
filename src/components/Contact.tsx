@@ -35,20 +35,6 @@ export default function Contact() {
       icon: <Phone size={16} />,
       isLink: false,
     },
-    {
-      type: 'Secondary Email',
-      value: 'harshsharma2004111@gmail.com',
-      displayValue: 'harshsharma2004111@gmail.com',
-      icon: <Mail size={16} />,
-      isLink: false,
-    },
-    {
-      type: 'Secondary Phone',
-      value: '+91 7678280306',
-      displayValue: '+91 7678280306',
-      icon: <Phone size={16} />,
-      isLink: false,
-    },
   ];
 
   return (
@@ -120,13 +106,9 @@ export default function Contact() {
                       {item.icon}
                     </span>
                     <span>{item.displayValue}</span>
-                    <span className="text-[10px] text-neutral-600 font-mono group-hover:text-neutral-400 transition-colors duration-300 ml-1">
-                      {copied === item.type ? (
-                        <Check size={12} className="text-cyan-400 inline" />
-                      ) : (
-                        item.type
-                      )}
-                    </span>
+                    {copied === item.type && (
+                      <Check size={12} className="text-cyan-400 inline ml-1" />
+                    )}
                   </button>
                 </motion.div>
               ))}

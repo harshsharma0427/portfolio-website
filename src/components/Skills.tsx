@@ -1,47 +1,49 @@
 import { motion } from 'motion/react';
-import { Layers, Palette, Code2 } from 'lucide-react';
+import { Layers, Search, Wrench, Sparkles } from 'lucide-react';
 import ThreeDCard from './ThreeDCard';
 
 export default function Skills() {
   const skillGroups = [
     {
-      title: 'Core UI/UX & Design',
+      title: 'Design',
       icon: <Layers size={18} className="text-cyan-400" />,
       skills: [
         'UI/UX Design',
-        'Web Design',
-        'Mobile App Design',
-        'User Flow',
+        'Product Design',
+        'Interaction Design',
+        'Visual Design',
+        'Wireframing',
         'Prototyping',
+        'User Flows',
+        'Information Architecture',
+        'Responsive Web Design',
+        'Mobile App Design',
+      ],
+    },
+    {
+      title: 'Research',
+      icon: <Search size={18} className="text-cyan-400" />,
+      skills: [
+        'User Research',
+        'Competitor Analysis',
         'Usability Testing',
+        'Personas',
+        'User Journeys',
       ],
     },
     {
-      title: 'Design Tools & Software',
-      icon: <Palette size={18} className="text-cyan-400" />,
-      skills: [
-        'Figma',
-        'Framer',
-        'Photoshop',
-        'Adobe XD',
-        'Adobe InDesign',
-        'Adobe Illustrator',
-        'Canva',
-      ],
+      title: 'Tools',
+      icon: <Wrench size={18} className="text-cyan-400" />,
+      skills: ['Figma', 'FigJam', 'Framer', 'Adobe XD'],
     },
     {
-      title: 'Web & Development',
-      icon: <Code2 size={18} className="text-cyan-400" />,
-      skills: [
-        'HTML',
-        'CSS',
-        'Java',
-        'AI Coding',
-        'Web Building',
-        'Website Redesign',
-      ],
+      title: 'AI Tools',
+      icon: <Sparkles size={18} className="text-cyan-400" />,
+      skills: ['ChatGPT', 'Claude Code', 'Google AI Studio'],
     },
   ];
+
+  const totalSkills = skillGroups.reduce((sum, group) => sum + group.skills.length, 0);
 
   return (
     <section
@@ -92,12 +94,12 @@ export default function Skills() {
                   Design & Technical Stack
                 </h3>
                 <p className="text-neutral-400 font-sans text-sm mt-1">
-                  Proficiencies across interface design, prototyping tools, and foundational development
+                  Proficiencies across design, research, tools, and AI tools
                 </p>
               </div>
               <span className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-800/40 text-[11px] font-mono uppercase tracking-widest text-cyan-400 w-fit">
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                <span>19 Competencies</span>
+                <span>{totalSkills} Competencies</span>
               </span>
             </div>
 

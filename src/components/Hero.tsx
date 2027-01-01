@@ -1,6 +1,5 @@
 import { motion } from 'motion/react';
 import { ArrowUpRight, Download } from 'lucide-react';
-import harshImg from '../assets/images/harsh.png';
 
 interface HeroProps {
   onViewProjects: () => void;
@@ -28,7 +27,7 @@ export default function Hero({ onViewProjects }: HeroProps) {
             id="hero-subtitle-badge"
           >
             <span className="text-cyan-400 font-display text-[11px] sm:text-xs font-bold uppercase tracking-[0.25em]">
-              UI/UX DESIGNER | PRODUCT DESIGNER STUDENT
+              UI/UX DESIGNER | PRODUCT DESIGNER
             </span>
           </motion.div>
 
@@ -94,17 +93,17 @@ export default function Hero({ onViewProjects }: HeroProps) {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.3, ease: 'easeOut' }}
-            className="relative max-w-sm sm:max-w-md lg:max-w-full w-full rounded-2xl overflow-hidden group"
+            className="relative max-w-sm sm:max-w-md w-full aspect-square rounded-2xl overflow-hidden border border-neutral-800/80 shadow-[0_20px_50px_rgba(0,0,0,0.6)] group"
             id="hero-portrait-wrapper"
           >
             <div className="relative w-full h-full">
-              <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-transparent to-transparent z-10 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#030303]/70 via-transparent to-transparent z-10 pointer-events-none" />
               <img
                 id="hero-portrait-image"
-                src={harshImg}
+                src="/assets/aistudio/WhatsApp_Image_2026-12-28_at_3.52.10_PM_6144a67e.jpeg"
                 alt="Harsh Sharma"
                 referrerPolicy="no-referrer"
-                className="w-full h-auto object-cover relative z-0 transition-all duration-700 group-hover:scale-[1.03]"
+                className="w-full h-full object-cover object-top relative z-0 transition-all duration-700 group-hover:scale-[1.03]"
               />
             </div>
           </motion.div>

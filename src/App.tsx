@@ -7,8 +7,23 @@ import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
+import CareerFlowCaseStudy from './components/case-study/CareerFlowCaseStudy';
+
+function isStandaloneCaseStudyRoute(): boolean {
+  const path = window.location.pathname.toLowerCase();
+  const hash = window.location.hash.toLowerCase();
+  return (
+    path === '/careerflow-case-study' ||
+    path === '/careerflow-case-study/' ||
+    path === '/careerflow-case-study/index.html' ||
+    hash === '#case-study/careerflow'
+  );
+}
 
 export default function App() {
+  const [standaloneCaseStudy, setStandaloneCaseStudy] = useState<boolean>(() =>
+    isStandaloneCaseStudyRoute()
+  );
   const [activeSection, setActiveSection] = useState('about');
 
   const mouseX = useMotionValue(0);
@@ -21,6 +36,19 @@ export default function App() {
   const inverseY = useSpring(useTransform(mouseY, (v) => -v * 1.2), springConfig);
 
   useEffect(() => {
+    const syncRoute = () => {
+      setStandaloneCaseStudy(isStandaloneCaseStudyRoute());
+    };
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (standaloneCaseStudy) return;
     const handleMouseMove = (e: MouseEvent) => {
       const x = (e.clientX - window.innerWidth / 2) / 8;
       const y = (e.clientY - window.innerHeight / 2) / 8;
@@ -30,7 +58,7 @@ export default function App() {
 
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [mouseX, mouseY]);
+  }, [mouseX, mouseY, standaloneCaseStudy]);
 
   useEffect(() => {
     const sections = ['about', 'projects', 'experiences', 'skills', 'contact'];
@@ -66,6 +94,10 @@ export default function App() {
       window.scrollTo({ top: elementRect, behavior: 'smooth' });
     }
   };
+
+  if (standaloneCaseStudy) {
+    return <CareerFlowCaseStudy standalone />;
+  }
 
   return (
     <div

@@ -1,11 +1,10 @@
-import { useState } from 'react';
-import { motion } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { ArrowUpRight, BookOpen } from 'lucide-react';
 import ThreeDCard from './ThreeDCard';
 import FigmaModal from './FigmaModal';
+import CareerFlowCaseStudy from './case-study/CareerFlowCaseStudy';
 
-import solesearchImg from '../assets/images/solesearch_mockup_v2_1783249680570.jpg';
-import flashSpaceImg from '../assets/images/flash_space_mockup_v2_1783249693847.jpg';
 import findostImg from '../assets/images/findost_mockup_v2_1783249665720.jpg';
 import reviewPilotImg from '../assets/images/review_pilot.jpg';
 import careerFlowImg from '../assets/images/career_flow.jpg';
@@ -18,6 +17,7 @@ interface Project {
   image: string;
   link: string;
   defaultFigmaUrl?: string;
+  hasCaseStudy?: boolean;
 }
 
 export default function Projects() {
@@ -26,23 +26,42 @@ export default function Projects() {
     title: string;
     defaultFigmaUrl: string;
   } | null>(null);
+  const [isCareerFlowCaseStudyOpen, setIsCareerFlowCaseStudyOpen] = useState(false);
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      if (window.location.hash === '#case-study/careerflow') {
+        setIsCareerFlowCaseStudyOpen(true);
+      }
+    };
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
+
+  const openCareerFlowCaseStudy = () => {
+    setIsCareerFlowCaseStudyOpen(true);
+    if (window.location.hash !== '#case-study/careerflow') {
+      window.history.pushState(null, '', '#case-study/careerflow');
+    }
+  };
+
+  const closeCareerFlowCaseStudy = () => {
+    setIsCareerFlowCaseStudyOpen(false);
+    if (window.location.hash === '#case-study/careerflow') {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  };
 
   const projects: Project[] = [
     {
-      id: 'solesearch',
-      title: 'SoleSearch',
-      subtitle: 'Sneaker Discovery App',
-      category: 'UI/UX Mobile Design',
-      image: solesearchImg,
-      link: 'https://sole-search-one.vercel.app',
-    },
-    {
-      id: 'flashspace',
-      title: 'Flash Space',
-      subtitle: 'Website Redesign',
-      category: 'Web Redesign & Development',
-      image: flashSpaceImg,
-      link: 'https://flash-space.vercel.app',
+      id: 'careerflow',
+      title: 'CareerFlow',
+      subtitle: 'AI Career Guidance & Job Matching',
+      category: 'AI Platform & UI/UX Design',
+      image: careerFlowImg,
+      link: '',
+      hasCaseStudy: true,
     },
     {
       id: 'reviewpilot',
@@ -53,22 +72,14 @@ export default function Projects() {
       link: 'https://review-pilot-bice.vercel.app/#problem',
     },
     {
-      id: 'careerflow',
-      title: 'CareerFlow',
-      subtitle: 'AI Career Guidance & Job Matching',
-      category: 'AI Platform & UI/UX Design',
-      image: careerFlowImg,
-      link: 'https://career-flow-jet.vercel.app/',
-    },
-    {
       id: 'findost',
       title: 'FinDost',
       subtitle: 'Finance Management App',
       category: 'FinTech Mobile Application',
       image: findostImg,
-      link: '#contact',
+      link: '',
       defaultFigmaUrl:
-        'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2F4uWDF8XWUZXTSWF4IisaiQ%2FSolesearch%3Fpage-id%3D125%253A53%26node-id%3D174-1908%26viewport%3D1153%252C-12115%252C0.34%26t%3DN51Ldpsf100O2cLd-1%26scaling%3Dscale-down%26content-scaling%3Dfixed',
+        'https://embed.figma.com/proto/4uWDF8XWUZXTSWF4IisaiQ/Findost?node-id=302-3206&p=f&viewport=511%2C25%2C0.06&t=hBwbMNfo6PCrhTfr-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=302%3A4087&page-id=302%3A887&embed-host=share',
     },
   ];
 
@@ -117,7 +128,15 @@ export default function Projects() {
             >
               <ThreeDCard
                 onClick={() => {
-                  if (project.link.startsWith('http')) {
+                  if (project.hasCaseStudy) {
+                    openCareerFlowCaseStudy();
+                  } else if (project.defaultFigmaUrl) {
+                    setSelectedFigmaProject({
+                      id: project.id,
+                      title: project.title,
+                      defaultFigmaUrl: project.defaultFigmaUrl,
+                    });
+                  } else if (project.link.startsWith('http')) {
                     window.open(project.link, '_blank', 'noopener,noreferrer');
                   } else if (project.link.startsWith('#')) {
                     const el = document.getElementById(project.link.substring(1));
@@ -154,14 +173,32 @@ export default function Projects() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-5 mt-auto">
-                    {project.link !== '#contact' && (
+                    {project.hasCaseStudy && (
+                      <button
+                        id={`project-case-study-${project.id}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openCareerFlowCaseStudy();
+                        }}
+                        className="inline-flex items-center space-x-1.5 text-xs font-display font-bold uppercase tracking-widest text-cyan-400 hover:text-cyan-300 transition-colors duration-300 cursor-pointer"
+                      >
+                        <BookOpen size={13} />
+                        <span>View Case Study</span>
+                      </button>
+                    )}
+
+                    {project.link && project.link !== '#contact' && (
                       <a
                         id={`project-link-${project.id}`}
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center space-x-1 text-xs font-display font-bold uppercase tracking-widest text-cyan-400 hover:text-cyan-300 transition-colors duration-300 group/link"
+                        className={`inline-flex items-center space-x-1 text-xs font-display font-bold uppercase tracking-widest transition-colors duration-300 group/link ${
+                          project.hasCaseStudy
+                            ? 'text-neutral-300 hover:text-white'
+                            : 'text-cyan-400 hover:text-cyan-300'
+                        }`}
                       >
                         <span>Live Web</span>
                         <ArrowUpRight
@@ -204,6 +241,11 @@ export default function Projects() {
           defaultFigmaUrl={selectedFigmaProject.defaultFigmaUrl}
         />
       )}
+      <AnimatePresence>
+        {isCareerFlowCaseStudyOpen && (
+          <CareerFlowCaseStudy onClose={closeCareerFlowCaseStudy} />
+        )}
+      </AnimatePresence>
     </section>
   );
 }
