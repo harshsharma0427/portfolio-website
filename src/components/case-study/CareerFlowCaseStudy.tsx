@@ -471,7 +471,7 @@ export default function CareerFlowCaseStudy({
               <div className="max-w-3xl">
                 <p className="text-sm font-medium text-[#8B5CF6] mb-3.5">01. Project Overview</p>
                 <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.1] [text-wrap:balance]">
-                  CareerFlow - AI-Powered Job Application Tracking SaaS
+                  CareerFlow - Job Application Tracking SaaS
                 </h1>
                 <p className="mt-5 text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl">
                   A web-based workspace that helps job seekers track applications, organize resumes, prepare for interviews, and manage recruiter follow-ups—all in one clean place.

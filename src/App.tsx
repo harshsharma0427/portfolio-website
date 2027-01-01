@@ -13,6 +13,9 @@ function isStandaloneCaseStudyRoute(): boolean {
   const path = window.location.pathname.toLowerCase();
   const hash = window.location.hash.toLowerCase();
   return (
+    path === '/careerflow' ||
+    path === '/careerflow/' ||
+    path === '/careerflow/index.html' ||
     path === '/careerflow-case-study' ||
     path === '/careerflow-case-study/' ||
     path === '/careerflow-case-study/index.html' ||
@@ -61,6 +64,7 @@ export default function App() {
   }, [mouseX, mouseY, standaloneCaseStudy]);
 
   useEffect(() => {
+    if (standaloneCaseStudy) return;
     const sections = ['about', 'projects', 'experiences', 'skills', 'contact'];
 
     const handleScroll = () => {
@@ -84,7 +88,7 @@ export default function App() {
     handleScroll();
 
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [standaloneCaseStudy]);
 
   const handleScrollToProjects = () => {
     const element = document.getElementById('projects');

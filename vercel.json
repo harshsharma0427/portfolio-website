@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/careerflow", "destination": "/careerflow/index.html" },
+    { "source": "/careerflow/", "destination": "/careerflow/index.html" },
+    { "source": "/careerflow-case-study", "destination": "/careerflow-case-study/index.html" },
+    { "source": "/careerflow-case-study/", "destination": "/careerflow-case-study/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

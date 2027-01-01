@@ -15,6 +15,7 @@ export default defineConfig(() => {
       rollupOptions: {
         input: {
           main: path.resolve(__dirname, 'index.html'),
+          careerflow: path.resolve(__dirname, 'careerflow/index.html'),
           careerflowCaseStudy: path.resolve(__dirname, 'careerflow-case-study/index.html'),
         },
       },
